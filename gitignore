@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.py[cod]
+*.log
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+
+# Telegram account credentials — NEVER commit these
+*.session
+*.session-journal
+*.string-session
+
+# Runtime data
+*.sqlite3
+*.db
+orders.json
+data/
