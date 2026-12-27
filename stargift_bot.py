@@ -61,7 +61,13 @@ DB_PATH = DATA_DIR / "stargift.sqlite3"
 
 # Karta rekvizitlarini bot ishga tushgach /admin -> To'lov ma'lumotlari orqali kiriting.
 # Yoki Render Environment'da PAYMENT_DETAILS qiymatini bering.
-DEFAULT_PAYMENT_DETAILS = os.getenv("PAYMENT_DETAILS", "To'lov ma'lumotlari admin tomonidan sozlanadi.").strip()
+DEFAULT_PAYMENT_DETAILS = os.getenv(
+    "PAYMENT_DETAILS",
+    "💳  STARGIFT\n"
+    "━━━━━━━━━━━━━━━━━━━━\n"
+    "9860 3501 4904 2094\n"
+    "SALOMOV QAXRAMON",
+).strip()
 
 # Hosted server uchun Telethon StringSession ishlatiladi. Uni make_telethon_session.py
 # yordamida o'zingiz yaratib, TG_SESSION muhit o'zgaruvchisiga kiriting.
@@ -211,7 +217,9 @@ def init_db():
         current_payment = conn.execute(
             "SELECT value FROM settings WHERE key=?", ("payment_details",)
         ).fetchone()
-        if current_payment is None or not str(current_payment["value"]).strip():
+        saved_payment = str(current_payment["value"]).strip() if current_payment else ""
+        # Birinchi ishga tushishda va avvalgi placeholder bo'lsa, karta rekvizitlarini qo'yamiz.
+        if not saved_payment or saved_payment == "To'lov ma'lumotlari admin tomonidan sozlanadi.":
             conn.execute(
                 "INSERT INTO settings(key, value) VALUES(?, ?) "
                 "ON CONFLICT(key) DO UPDATE SET value=excluded.value",
